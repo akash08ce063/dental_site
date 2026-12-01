@@ -102,7 +102,7 @@ export function Header() {
           </NavigationMenu>
 
           <div className="flex items-center gap-2">
-            <Button asChild variant="accent" className="hidden sm:inline-flex">
+            <Button asChild variant="accent" className="h-9 px-4 text-sm sm:h-11 sm:px-5 sm:text-[0.95rem]">
               <Link href={bookHref}>Book a visit</Link>
             </Button>
 

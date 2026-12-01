@@ -5,7 +5,12 @@
   booking form, and the structured data search engines read.
 */
 
-export type DayHours = { day: string; open: string | null; close: string | null };
+export type DayHours = {
+  day: string;
+  open: string | null;
+  close: string | null;
+  note?: string;
+};
 
 export const site = {
   name: "Smile Hive Dental Beeton",
@@ -51,13 +56,13 @@ export const site = {
   // While empty, directions search for the street address.
   mapLinkUrl: "",
 
-  // TODO: real hours. Use null for closed days.
+  // Use null for closed days. `note` shows under the day's hours.
   hours: [
-    { day: "Monday", open: "9:00 AM", close: "5:00 PM" },
-    { day: "Tuesday", open: "9:00 AM", close: "5:00 PM" },
+    { day: "Monday", open: "9:30 AM", close: "6:30 PM" },
+    { day: "Tuesday", open: "8:30 AM", close: "6:30 PM" },
     { day: "Wednesday", open: "9:00 AM", close: "5:00 PM" },
     { day: "Thursday", open: "9:00 AM", close: "5:00 PM" },
-    { day: "Friday", open: "9:00 AM", close: "2:00 PM" },
+    { day: "Friday", open: "9:00 AM", close: "4:00 PM", note: "Closed alternate Fridays" },
     { day: "Saturday", open: null, close: null },
     { day: "Sunday", open: null, close: null },
   ] as DayHours[],

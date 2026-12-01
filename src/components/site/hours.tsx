@@ -9,6 +9,11 @@ export function Hours({ light = false, className }: { light?: boolean; className
           <dt className={light ? "text-white/70" : "text-muted-foreground"}>{h.day}</dt>
           <dd className="tabular-nums">
             {h.open ? `${h.open} to ${h.close}` : "Closed"}
+            {h.note && (
+              <span className={cn("block text-sm", light ? "text-white/70" : "text-muted-foreground")}>
+                {h.note}
+              </span>
+            )}
           </dd>
         </div>
       ))}
