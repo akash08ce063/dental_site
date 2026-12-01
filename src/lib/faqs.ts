@@ -1,64 +1,72 @@
-/*
-  TODO: these answers describe common policies. Confirm each one
-  matches how the clinic actually works before launch.
-*/
 export const faqGroups = [
   {
-    title: "Booking and first visits",
+    title: "Our practice",
     items: [
       {
         q: "Are you accepting new patients?",
-        a: "Yes. Send a booking request or call us and we'll find a time that works. You don't need a referral.",
+        a: "Yes. We welcome new individuals and families to Smile Hive Dental Beeton.",
       },
       {
-        q: "What happens at my first visit?",
-        a: "We'll talk about your dental history and anything that's bothering you, take X-rays if they're needed, and Dr. Patel will do a full exam. You'll leave knowing what's healthy, what to keep an eye on, and what any treatment would cost.",
+        q: "Is this the former dental practice of Dr. Ian Lo?",
+        a: "Yes. Dr. Ian Lo's established dental practice is now Smile Hive Dental Beeton under the ownership of Dr. Heena Patel.",
       },
       {
-        q: "What should I bring?",
-        a: "Your insurance details if you have coverage, a list of medications you take, and any recent X-rays if you have them. We can also request records from your previous dentist.",
+        q: "Is Dr. Ian Lo still practising?",
+        a: "Yes. Dr. Ian Lo continues to practise alongside Dr. Heena Patel on a reduced schedule.",
       },
       {
-        q: "What if I need to cancel or reschedule?",
-        a: "Call or email us as early as you can, ideally two business days ahead, so we can offer the time to someone else.",
-      },
-    ],
-  },
-  {
-    title: "Insurance and payment",
-    items: [
-      {
-        q: "Do you bill insurance directly?",
-        a: "Share your plan details when you book and we'll check your coverage and let you know how billing will work before your appointment.",
+        q: "Do I need to register again if I am already a patient?",
+        a: "Existing patients remain part of our practice. Please contact our team if you have questions about updating your personal information.",
       },
       {
-        q: "Will I know the cost before treatment?",
-        a: "Always. You get a written estimate before any treatment starts, and we'll go through what your plan is expected to cover.",
-      },
-      {
-        q: "What if I don't have insurance?",
-        a: "You're welcome here. We'll explain the fees up front and can talk through ways to spread out the cost of larger treatment.",
+        q: "Will my existing appointment change?",
+        a: "Your existing appointments remain unchanged.",
       },
     ],
   },
   {
-    title: "Care and comfort",
+    title: "Your care",
     items: [
       {
-        q: "I'm nervous about the dentist. Can you help?",
-        a: "Yes, and you're far from alone. Tell us when you book. We can schedule extra time, explain each step before it happens, and stop whenever you raise a hand.",
+        q: "Do you provide dental care for children?",
+        a: "Yes. Our approach includes age-appropriate dental care for children and growing families.",
       },
       {
-        q: "When should my child first see a dentist?",
-        a: "Around their first birthday, or within six months of the first tooth coming in. Early visits are short and mostly about getting comfortable.",
+        q: "What if I feel anxious about visiting the dentist?",
+        a: "Please share your concerns with our team. We strive to provide a supportive environment and encourage open communication throughout your visit.",
       },
       {
-        q: "What counts as a dental emergency?",
-        a: "Severe toothache, a broken or knocked-out tooth, a lost filling or crown, or swelling. Call us as early in the day as you can. For swelling that affects breathing or swallowing, go to a hospital emergency room.",
+        q: "How often should I have my teeth cleaned?",
+        a: "The recommended frequency depends on your individual oral health and risk factors. Your dental team can recommend an appropriate maintenance schedule.",
       },
       {
-        q: "How often should I come in?",
-        a: "It depends on your teeth and gums. Many people do well with a visit every six months, some need more or less. We'll recommend what suits you.",
+        q: "Do you provide emergency dental appointments?",
+        a: "Please contact our practice if you are experiencing an urgent dental concern. Our team can discuss your symptoms and appointment availability.",
+      },
+    ],
+  },
+  {
+    title: "Records, insurance & booking",
+    items: [
+      {
+        q: "Can I transfer my dental records from another practice?",
+        a: "Please contact our administrative team for assistance with requesting and transferring your previous dental records.",
+      },
+      {
+        q: "Do you accept dental insurance?",
+        a: "Our administrative team can assist you with insurance-related questions and treatment estimates. Please contact us to discuss your individual coverage.",
+      },
+      {
+        q: "What communities do you serve?",
+        a: "We welcome patients from Beeton, Alliston, Tottenham, Cookstown, Bond Head, Bradford, Schomberg, Loretto, Everett, Hockley, Rosemont, Colgan, Keenansville, Tecumseth Pines, Palgrave, Lisle, Glencairn, Angus, Thornton, Gilford, Churchill, Lefroy, Stroud, Penville, Rich Hill, Nicolston, Athlone, Tioga, Egbert, Ivy, Baxter, Kettleby, Pottageville, Nobleton, Mono, Innisfil, Essa, Adjala-Tosorontio, Bradford West Gwillimbury, New Tecumseth and surrounding rural communities.",
+      },
+      {
+        q: "Where are you located?",
+        a: "Smile Hive Dental Beeton is located at 9–50 Main Street East, Beeton, Ontario L0G 1A0.",
+      },
+      {
+        q: "How can I book an appointment?",
+        a: "You can contact our practice at 905-729-2222, email info@smilehivedental.ca or submit an appointment request through our website.",
       },
     ],
   },

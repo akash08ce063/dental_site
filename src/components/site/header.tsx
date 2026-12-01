@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { MapPin, Menu, Phone } from "lucide-react";
 
-import { fullAddress, nav, site } from "@/lib/site";
+import { bookHref, fullAddress, nav, site } from "@/lib/site";
 import { services } from "@/lib/services";
 import { Button } from "@/components/ui/button";
 import {
@@ -62,7 +62,9 @@ export function Header() {
                 "children" in item ? (
                   <NavigationMenuItem key={item.label}>
                     <NavigationMenuTrigger
-                      data-active={isActive(pathname, "/about") ? "" : undefined}
+                      data-active={
+                        item.children.some((c) => isActive(pathname, c.href)) ? "" : undefined
+                      }
                     >
                       {item.label}
                     </NavigationMenuTrigger>
@@ -101,7 +103,7 @@ export function Header() {
 
           <div className="flex items-center gap-2">
             <Button asChild variant="accent" className="hidden sm:inline-flex">
-              <Link href="/book">Book a visit</Link>
+              <Link href={bookHref}>Book a visit</Link>
             </Button>
 
             <Sheet open={open} onOpenChange={setOpen}>
@@ -151,7 +153,7 @@ export function Header() {
                 </nav>
                 <div className="mt-6 flex flex-col gap-3">
                   <Button asChild variant="accent" size="lg">
-                    <Link href="/book" onClick={() => setOpen(false)}>
+                    <Link href={bookHref} onClick={() => setOpen(false)}>
                       Book a visit
                     </Link>
                   </Button>

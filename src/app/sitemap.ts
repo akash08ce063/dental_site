@@ -7,12 +7,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "",
     "/about/our-story",
+    "/about/our-dentists",
     "/about/our-team",
     "/services",
     ...services.map((s) => `/services/${s.slug}`),
+    "/new-patients",
+    "/insurance",
     "/faq",
     "/contact",
-    "/book",
+    "/privacy",
+    "/accessibility",
   ];
   return paths.map((p) => ({ url: `${site.url}${p}`, changeFrequency: "monthly" }));
 }

@@ -8,27 +8,39 @@
 export type DayHours = { day: string; open: string | null; close: string | null };
 
 export const site = {
-  name: "Smile Hive Dental",
+  name: "Smile Hive Dental Beeton",
   shortName: "Smile Hive",
-  tagline: "Gentle, unhurried dental care for every member of your family.",
+  formerly: "Formerly Dr. Ian Lo’s Dental Practice",
+  tagline: "Rooted in community. Dedicated to your smile.",
   description:
-    "Smile Hive Dental is a family dental clinic led by Dr. Heena Patel. Checkups, cleanings, fillings, cosmetic care, children's dentistry and urgent appointments.",
+    "Smile Hive Dental Beeton, formerly Dr. Ian Lo’s dental practice. Dr. Heena Patel and Dr. Ian Lo welcome families from Beeton, Alliston and Tottenham.",
+  keywords: [
+    "Dentist in Beeton",
+    "Family dentist in Beeton",
+    "Dentist in New Tecumseth",
+    "Family dentist near Alliston",
+    "Dentist near Tottenham",
+    "Dental clinic in Beeton",
+    "Smile Hive Dental Beeton",
+    "Dr. Heena Patel",
+    "Dr. Ian Lo",
+  ],
 
-  // TODO: the live domain, with no trailing slash.
-  url: "https://www.smilehivedental.com",
+  // TODO: confirm the live domain, with no trailing slash.
+  url: "https://www.smilehivedental.ca",
 
-  // TODO: real contact details.
-  phone: "(000) 000-0000",
-  phoneHref: "tel:+10000000000",
-  email: "hello@example.com",
+  phone: "905-729-2222",
+  phoneHref: "tel:+19057292222",
+  email: "info@smilehivedental.ca",
 
-  // TODO: real address.
   address: {
-    street: "123 Your Street, Unit 0",
-    city: "Your City",
-    region: "BC",
-    postalCode: "A0A 0A0",
+    street: "9–50 Main Street East",
+    city: "Beeton",
+    region: "Ontario",
+    regionCode: "ON",
+    postalCode: "L0G 1A0",
     country: "CA",
+    countryName: "Canada",
   },
 
   // TODO: paste the "Embed a map" URL from Google Maps (starts with
@@ -36,6 +48,7 @@ export const site = {
   // address card without a map.
   mapEmbedUrl: "",
   // TODO: the "Share" link from Google Maps, used for "Get directions".
+  // While empty, directions search for the street address.
   mapLinkUrl: "",
 
   // TODO: real hours. Use null for closed days.
@@ -65,29 +78,88 @@ export const site = {
     heroPatient: "",
     heroTeam: "",
     drPatel: "",
+    drLo: "",
     reception: "",
+    team: "",
   },
 
   /*
-    Where the booking and contact forms send to. Set
-    NEXT_PUBLIC_FORM_ENDPOINT in .env.local to a form service URL
-    (Formspree, Basin, your own API route...). When it's empty the
-    form opens the visitor's email app with the request filled in.
+    Where the booking form sends to. Set NEXT_PUBLIC_FORM_ENDPOINT in
+    .env.local to a form service URL (Formspree, Basin, your own API
+    route...). When it's empty the form opens the visitor's email app
+    with the request filled in.
   */
   formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "",
 } as const;
 
-export const doctor = {
-  name: "Dr. Heena Patel",
-  role: "Dentist and owner",
-  // TODO: degrees and memberships, e.g. ["DMD", "Member, BC Dental Association"].
-  credentials: [] as string[],
-  // TODO: Dr. Patel should review and personalise this bio.
-  bio: [
-    "Dr. Heena Patel started Smile Hive Dental to practise the kind of dentistry she'd want for her own family: careful, honest, and never rushed.",
-    "She takes time to explain what she sees and what your options are, in plain language, so you can decide what's right for you. Nervous patients and wiggly kids are especially welcome in her chair.",
-  ],
+export type Dentist = {
+  id: string;
+  name: string;
+  role: string;
+  photo: string;
+  /* Shortened bio for cards. */
+  summary: string;
+  bio: string[];
 };
+
+export const dentists: Dentist[] = [
+  {
+    id: "heena-patel",
+    name: "Dr. Heena Patel",
+    role: "Dentist & Practice Owner",
+    photo: site.photos.drPatel,
+    summary:
+      "Dr. Heena Patel brings many years of clinical experience from urban and rural communities across British Columbia and Alberta, and a gentle, compassionate, patient-centred approach to care.",
+    bio: [
+      "Dr. Heena Patel brings many years of clinical experience, having practised dentistry in both urban and rural communities across British Columbia and Alberta.",
+      "Her journey through dentistry has given her the opportunity to care for patients of diverse backgrounds and all stages of life, shaping her gentle, compassionate and patient-centred approach to dental care.",
+      "She believes that dentistry is about more than creating healthy smiles. It is about building meaningful relationships, understanding each patient's individual needs and helping people feel comfortable and confident in their care.",
+      "Dr. Heena Patel has a strong appreciation for preventive and comprehensive dentistry, patient education and personalized treatment planning. She is committed to continuing professional development and thoughtfully embracing advancements in modern dentistry.",
+      "Beyond dentistry, Dr. Heena Patel is a proud mother of two daughters. Having now made this wonderful community her home, she looks forward to raising her family here, becoming an active part of the community and building lasting connections with the families she serves.",
+      "As both a mother and a dentist, she understands the importance of finding a dental practice where every member of the family feels welcomed, understood and cared for.",
+      "She is honoured to continue the legacy of Dr. Ian Lo and looks forward to serving the community she now calls home for many years to come.",
+    ],
+  },
+  {
+    id: "ian-lo",
+    name: "Dr. Ian Lo",
+    role: "Dentist",
+    photo: site.photos.drLo,
+    summary:
+      "Dr. Ian Lo has dedicated many rewarding years to caring for the families of Beeton, and continues to practise alongside Dr. Heena Patel on a reduced schedule.",
+    bio: [
+      "Dr. Ian Lo has dedicated many rewarding years to caring for the individuals and families of Beeton and the surrounding communities.",
+      "Throughout his career, his commitment to gentle dentistry, personalized attention and meaningful patient relationships has earned the trust of generations of local families.",
+      "As the practice enters its next chapter as Smile Hive Dental Beeton, Dr. Ian Lo continues to provide dental care on a reduced schedule, working alongside Dr. Heena Patel to support continuity of care for his patients.",
+      "His experience, dedication and longstanding connection to the community remain an important part of our practice.",
+      "We are grateful to have Dr. Ian Lo continue this journey with us and look forward to building upon the wonderful foundation he has established.",
+    ],
+  },
+];
+
+export const team = [
+  { name: "Janna Jelen", role: "Administrator & Lead Dental Assistant" },
+  { name: "Heidi Reichle", role: "Dental Receptionist" },
+  { name: "Jodie Sikkema", role: "Dental Hygienist" },
+  { name: "Cara Branch", role: "Dental Hygienist" },
+  { name: "Muzhgan Rizaie", role: "Dental Assistant" },
+  { name: "Angela Long", role: "Sterilization Assistant" },
+] as const;
+
+/* Short list shown on the homepage. */
+export const communities = [
+  "Beeton",
+  "Alliston",
+  "Tottenham",
+  "Bond Head",
+  "Cookstown",
+  "Schomberg",
+  "Loretto",
+  "Everett",
+  "Hockley",
+  "Bradford",
+  "Adjala-Tosorontio",
+] as const;
 
 export const nav = [
   { label: "Home", href: "/" },
@@ -98,19 +170,47 @@ export const nav = [
       {
         label: "Our story",
         href: "/about/our-story",
-        description: "Why Dr. Patel opened Smile Hive.",
+        description: "Formerly Dr. Ian Lo’s practice, now a new chapter.",
+      },
+      {
+        label: "Our dentists",
+        href: "/about/our-dentists",
+        description: "Meet Dr. Heena Patel and Dr. Ian Lo.",
       },
       {
         label: "Our team",
         href: "/about/our-team",
-        description: "The people you'll meet at your visit.",
+        description: "The familiar faces you'll meet at your visit.",
       },
     ],
   },
   { label: "Services", href: "/services" },
-  { label: "FAQ", href: "/faq" },
+  {
+    label: "Patients",
+    href: "/new-patients",
+    children: [
+      {
+        label: "New patients",
+        href: "/new-patients",
+        description: "What to bring and what to expect.",
+      },
+      {
+        label: "Insurance & payment",
+        href: "/insurance",
+        description: "Estimates, coverage and payment questions.",
+      },
+      {
+        label: "FAQ",
+        href: "/faq",
+        description: "Your questions, thoughtful answers.",
+      },
+    ],
+  },
   { label: "Contact", href: "/contact" },
 ] as const;
+
+/* The booking form lives on the contact page. */
+export const bookHref = "/contact#request";
 
 export function fullAddress() {
   const a = site.address;

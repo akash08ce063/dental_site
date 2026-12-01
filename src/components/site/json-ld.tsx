@@ -1,4 +1,4 @@
-import { doctor, site } from "@/lib/site";
+import { dentists, site } from "@/lib/site";
 
 const dayMap: Record<string, string> = {
   Monday: "Mo", Tuesday: "Tu", Wednesday: "We", Thursday: "Th",
@@ -12,12 +12,18 @@ function to24(t: string) {
   return `${String(hour).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
 }
 
+const areaServed = [
+  "Beeton", "Alliston", "Tottenham", "New Tecumseth", "Cookstown", "Bond Head",
+  "Bradford", "Schomberg", "Loretto", "Everett", "Hockley", "Adjala-Tosorontio",
+];
+
 /* Structured data so search engines show hours, phone and address. */
 export function DentistJsonLd() {
   const data = {
     "@context": "https://schema.org",
     "@type": "Dentist",
     name: site.name,
+    alternateName: "Dr. Ian Lo’s Dental Practice",
     description: site.description,
     url: site.url,
     telephone: site.phone,
@@ -26,14 +32,16 @@ export function DentistJsonLd() {
       "@type": "PostalAddress",
       streetAddress: site.address.street,
       addressLocality: site.address.city,
-      addressRegion: site.address.region,
+      addressRegion: site.address.regionCode,
       postalCode: site.address.postalCode,
       addressCountry: site.address.country,
     },
+    areaServed: areaServed.map((name) => ({ "@type": "Place", name })),
     openingHours: site.hours
       .filter((h) => h.open && h.close)
       .map((h) => `${dayMap[h.day]} ${to24(h.open!)}-${to24(h.close!)}`),
-    founder: { "@type": "Person", name: doctor.name, jobTitle: "Dentist" },
+    founder: { "@type": "Person", name: dentists[0].name, jobTitle: "Dentist" },
+    employee: dentists.map((d) => ({ "@type": "Person", name: d.name, jobTitle: d.role })),
   };
 
   return (

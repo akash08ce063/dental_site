@@ -1,78 +1,88 @@
 import type { Metadata } from "next";
-import { UserRound } from "lucide-react";
 
-import { doctor, site } from "@/lib/site";
-import { HexPhoto } from "@/components/site/hex";
-import { CtaBand, PageHero } from "@/components/site/sections";
+import { BookButton, CtaBand, Eyebrow, PageHero, Prose } from "@/components/site/sections";
 
 export const metadata: Metadata = {
-  title: "Our story",
-  description: `Why ${doctor.name} opened ${site.name}, and what the name means.`,
+  title: { absolute: "Our Story | Smile Hive Dental Beeton, Formerly Dr. Ian Lo’s Practice" },
+  description:
+    "Discover the story of Smile Hive Dental Beeton, formerly Dr. Ian Lo’s dental practice, and our continued commitment to families across New Tecumseth.",
   alternates: { canonical: "/about/our-story" },
 };
 
-/*
-  TODO: this letter is a draft written for Dr. Patel to edit. Replace
-  it with her own words and details (training, years in practice,
-  ties to the neighbourhood) before launch.
-*/
+const chapters = [
+  {
+    title: "Continuing a tradition of care",
+    text: [
+      "The transition to Smile Hive Dental Beeton represents a thoughtful evolution of an established community dental practice.",
+      "Dr. Ian Lo continues to practise alongside Dr. Heena Patel on a reduced schedule, allowing him more time to spend with his family, travel and focus on his personal well-being.",
+      "Together, our dentists and dedicated team remain committed to the relationships, values and personalized care that have defined the practice over the years.",
+    ],
+  },
+  {
+    title: "A vision for the future",
+    text: [
+      "Dr. Heena Patel brings many years of clinical experience from practising in urban and rural communities across British Columbia and Alberta.",
+      "Her vision for Smile Hive Dental Beeton is to build upon the practice's established foundation while thoughtfully embracing advancements in modern dentistry.",
+      "Her approach emphasizes prevention, patient education, compassionate care and open communication.",
+      "As a mother of two daughters who has made this community her home, she looks forward to building lasting relationships with local families, both within and beyond the dental practice.",
+    ],
+  },
+  {
+    title: "Why Smile Hive?",
+    text: [
+      "Our name is inspired by Beeton's rich beekeeping heritage.",
+      "A hive represents collaboration, connection, dedication and belonging. It reflects the importance of individuals working together to create something meaningful.",
+      "At Smile Hive Dental Beeton, we embrace these values through the relationships we build with our patients, the teamwork within our practice and our connection to the community.",
+      "Our name celebrates where we come from and reflects where we hope to go.",
+    ],
+  },
+  {
+    title: "Growing together with our community",
+    text: [
+      "We are proud to welcome patients from Beeton, Alliston, Tottenham, Cookstown, Bond Head, Bradford, Schomberg, Loretto, Everett, Hockley, Colgan, Rosemont and the many smaller communities throughout New Tecumseth and surrounding areas.",
+      "As our practice begins this new chapter, our commitment remains centred around you, your family and your oral health.",
+    ],
+  },
+];
+
 export default function OurStory() {
   return (
     <>
       <PageHero
-        title="A clinic built like a hive."
-        lead="Many careful hands, one shared purpose: looking after the people who walk through our door."
-        back={{ href: "/about/our-team", label: "Meet the team" }}
+        eyebrow="Honouring our roots. Looking forward together."
+        title="A legacy of trust. A future of possibilities."
+        back={{ href: "/about/our-dentists", label: "Meet our dentists" }}
       />
 
-      <article className="container-site grid gap-14 py-16 md:py-24 lg:grid-cols-[1fr_20rem]">
-        <div className="max-w-[62ch] space-y-6 text-lg">
-          <p className="font-display text-2xl leading-snug font-semibold">
-            Hello, and welcome. I&rsquo;m Heena.
+      <section className="container-site py-16 md:py-24">
+        <Prose
+          className="max-w-3xl [&_p:first-child]:font-display [&_p:first-child]:text-2xl [&_p:first-child]:leading-snug [&_p:first-child]:font-semibold"
+          paragraphs={[
+            "Every dental practice has a story. Ours is built upon years of meaningful relationships, compassionate care and a genuine connection to the community of Beeton.",
+            "For many years, Dr. Ian Lo's dental practice has been a familiar part of the community, caring for individuals and families through different stages of their lives.",
+            "Today, that story continues as Smile Hive Dental Beeton under the ownership of Dr. Heena Patel.",
+          ]}
+        />
+
+        <ol className="mt-16 grid gap-x-14 gap-y-12 md:grid-cols-2">
+          {chapters.map((c, i) => (
+            <li key={c.title} className="border-t-2 border-hive pt-6">
+              <Eyebrow>Chapter {i + 1}</Eyebrow>
+              <h2 className="text-[clamp(1.75rem,3vw,2.25rem)] font-bold">{c.title}</h2>
+              <Prose paragraphs={c.text} className="mt-4 text-muted-foreground" />
+            </li>
+          ))}
+        </ol>
+
+        <div className="mt-16 rounded-xl bg-hive p-8 text-white md:p-12">
+          <p className="max-w-3xl font-display text-[clamp(1.6rem,3vw,2.25rem)] leading-tight font-semibold">
+            Honouring our past. Embracing the future. Caring for generations.
           </p>
-          <p>
-            People often ask where the name came from. A hive is a place where everyone has a job,
-            everyone looks out for everyone else, and a lot of small, careful work adds up to
-            something good. That&rsquo;s the kind of clinic I wanted to build.
-          </p>
-          <p>
-            I became a dentist because I like people, and I like fixing things properly. Over the
-            years I noticed that what patients remembered most was rarely the filling or the
-            crown. It was whether someone took the time to explain, whether they felt listened to,
-            and whether anyone noticed they were nervous.
-          </p>
-          <p>
-            So at Smile Hive we keep things simple. We book enough time that nobody is rushed. We
-            show you what we see and tell you what we&rsquo;d do if it were our own tooth. We talk about
-            cost before treatment, not after. And if you haven&rsquo;t been to a dentist in a long
-            while, you&rsquo;ll get a warm welcome, not a lecture.
-          </p>
-          <p>
-            Whether you&rsquo;re bringing a toddler for a first look, catching up on overdue care, or
-            just looking for a dentist you can stay with, we&rsquo;d be glad to meet you.
-          </p>
-          <div className="pt-4">
-            <p className="font-display text-3xl font-semibold">Heena Patel</p>
-            <p className="text-muted-foreground">
-              {[doctor.role, ...doctor.credentials].join(", ")}, {site.name}
-            </p>
-          </div>
+          <BookButton variant="accent" className="mt-8" />
         </div>
+      </section>
 
-        <aside className="lg:pt-4">
-          <HexPhoto
-            src={site.photos.drPatel}
-            alt={`Portrait of ${doctor.name}`}
-            icon={UserRound}
-            tone="honey"
-            sizes="320px"
-            className="mx-auto w-full max-w-xs"
-          />
-          <p className="mt-4 text-center text-sm text-muted-foreground">{doctor.name}</p>
-        </aside>
-      </article>
-
-      <CtaBand title="Come and say hello." lead="New patients are always welcome." />
+      <CtaBand />
     </>
   );
 }

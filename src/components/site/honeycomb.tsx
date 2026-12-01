@@ -73,7 +73,7 @@ export function Honeycomb({ className }: { className?: string }) {
       <Cell row={0} col={1} delay={80}>
         <HexPhoto
           src={p.heroClinic}
-          alt="Inside the Smile Hive Dental clinic"
+          alt="Inside Smile Hive Dental Beeton"
           icon={Armchair}
           tone="foam"
           className="size-full"
@@ -81,7 +81,7 @@ export function Honeycomb({ className }: { className?: string }) {
         />
       </Cell>
       <Cell row={0} col={2} delay={160}>
-        <TextCell className="bg-honey text-hive">New patients welcome</TextCell>
+        <TextCell className="bg-honey text-hive">New patients always welcome</TextCell>
       </Cell>
 
       <Cell row={1} col={0} delay={240}>
@@ -95,7 +95,7 @@ export function Honeycomb({ className }: { className?: string }) {
         />
       </Cell>
       <Cell row={1} col={1} delay={320}>
-        <TextCell className="bg-foam text-hive">All ages, all welcome</TextCell>
+        <TextCell className="bg-foam text-hive">Familiar faces</TextCell>
       </Cell>
       <Cell row={1} col={2} delay={400}>
         <HexPhoto
@@ -109,7 +109,7 @@ export function Honeycomb({ className }: { className?: string }) {
       </Cell>
 
       <Cell row={2} col={1} delay={480}>
-        <TextCell className="bg-hive text-white">Nervous? We go slow.</TextCell>
+        <TextCell className="bg-hive text-white">Your comfort. Your pace.</TextCell>
       </Cell>
       <Cell row={2} col={2} delay={560}>
         <Solid className="bg-honey/35" />
