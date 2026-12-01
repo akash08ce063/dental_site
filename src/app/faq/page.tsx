@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
-import { site } from "@/lib/site";
 import { faqGroups } from "@/lib/faqs";
 import {
   Accordion,
@@ -8,11 +9,13 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { CtaBand, PageHero } from "@/components/site/sections";
+import { Button } from "@/components/ui/button";
+import { PageHero } from "@/components/site/sections";
 
 export const metadata: Metadata = {
-  title: "Frequently asked questions",
-  description: `Answers about booking, insurance, first visits and emergencies at ${site.name}.`,
+  title: { absolute: "Dental Patient FAQs | Smile Hive Dental Beeton, Formerly Dr. Ian Lo’s Practice" },
+  description:
+    "Find answers about dental appointments, Dr. Ian Lo, Dr. Heena Patel, new patients, children's dentistry and dental care in Beeton.",
   alternates: { canonical: "/faq" },
 };
 
@@ -32,8 +35,8 @@ export default function Faq() {
   return (
     <>
       <PageHero
-        title="Questions, answered."
-        lead="The things people ask us most. If yours isn't here, call or send a message."
+        eyebrow="Frequently asked questions"
+        title="Your questions. Thoughtful answers."
       />
 
       <section className="container-site space-y-16 py-16 md:py-24">
@@ -56,7 +59,19 @@ export default function Faq() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <CtaBand title="Still have a question?" lead="We're happy to talk it through." />
+      <section className="bg-honey">
+        <div className="container-site flex flex-col items-start justify-between gap-8 py-14 md:flex-row md:items-center md:py-16">
+          <div>
+            <h2 className="text-[clamp(1.9rem,4vw,2.75rem)] font-bold">Still Have Questions?</h2>
+            <p className="mt-2 text-lg text-hive/85">Our team would love to hear from you.</p>
+          </div>
+          <Button asChild size="lg">
+            <Link href="/contact">
+              Contact us <ArrowRight aria-hidden />
+            </Link>
+          </Button>
+        </div>
+      </section>
     </>
   );
 }

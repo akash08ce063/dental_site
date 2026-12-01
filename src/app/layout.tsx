@@ -7,14 +7,16 @@ import { site } from "@/lib/site";
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
 import { DentistJsonLd } from "@/components/site/json-ld";
+import { Announcement } from "@/components/site/announcement";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Family dentist, Dr. Heena Patel`,
+    default: "Family Dentist in Beeton & New Tecumseth | Smile Hive Dental Beeton",
     template: `%s | ${site.name}`,
   },
   description: site.description,
+  keywords: [...site.keywords],
   openGraph: {
     type: "website",
     siteName: site.name,
@@ -39,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to main content
         </a>
+        <Announcement />
         <Header />
         <main id="main" className="flex-1">
           {children}

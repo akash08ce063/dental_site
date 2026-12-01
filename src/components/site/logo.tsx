@@ -35,7 +35,7 @@ export function Logo({ light = false }: { light?: boolean }) {
       >
         Smile Hive
         <span className="block text-[0.7rem] font-medium tracking-[0.02em] opacity-75">
-          Dental
+          Dental Beeton
         </span>
       </span>
     </Link>
