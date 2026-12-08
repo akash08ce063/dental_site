@@ -15,10 +15,9 @@ export type DayHours = {
 export const site = {
   name: "Smile Hive Dental Beeton",
   shortName: "Smile Hive",
-  formerly: "Formerly Dr. Ian Lo’s Dental Practice",
-  tagline: "Rooted in community. Dedicated to your smile.",
+  formerly: "Formerly Dr. Ian Lo & Associates",
   description:
-    "Smile Hive Dental Beeton, formerly Dr. Ian Lo’s dental practice. Dr. Heena Patel and Dr. Ian Lo welcome families from Beeton, Alliston and Tottenham.",
+    "Smile Hive Dental Beeton, formerly Dr. Ian Lo & Associates. Compassionate dental care for every generation of your family in Beeton, Ontario.",
   keywords: [
     "Dentist in Beeton",
     "Family dentist in Beeton",
@@ -39,6 +38,7 @@ export const site = {
   email: "info@smilehivedental.ca",
 
   address: {
+    building: "Jackson Plaza",
     street: "9–50 Main Street East",
     city: "Beeton",
     region: "Ontario",
@@ -62,7 +62,7 @@ export const site = {
     { day: "Tuesday", open: "8:30 AM", close: "6:30 PM" },
     { day: "Wednesday", open: "9:00 AM", close: "5:00 PM" },
     { day: "Thursday", open: "9:00 AM", close: "5:00 PM" },
-    { day: "Friday", open: "9:00 AM", close: "4:00 PM", note: "Closed alternate Fridays" },
+    { day: "Friday", open: "9:00 AM", close: "4:00 PM", note: "Alternate Fridays closed" },
     { day: "Saturday", open: null, close: null },
     { day: "Sunday", open: null, close: null },
   ] as DayHours[],
@@ -97,13 +97,15 @@ export const site = {
   formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "",
 } as const;
 
+/* Shared wording about the change of ownership (home page, story, FAQ). */
+export const transitionText =
+  "Formerly Dr. Ian Lo & Associates, our established family practice is now Smile Hive Dental Beeton under the ownership of Dr. Heena Patel. Dr. Lo continues to practise alongside Dr. Heena on a reduced schedule. Our familiar team remains committed to the kind of attentive service and compassionate care you have come to expect.";
+
 export type Dentist = {
   id: string;
   name: string;
   role: string;
   photo: string;
-  /* Shortened bio for cards. */
-  summary: string;
   bio: string[];
 };
 
@@ -113,16 +115,8 @@ export const dentists: Dentist[] = [
     name: "Dr. Heena Patel",
     role: "Dentist & Practice Owner",
     photo: site.photos.drPatel,
-    summary:
-      "Dr. Heena Patel brings many years of clinical experience from urban and rural communities across British Columbia and Alberta, and a gentle, compassionate, patient-centred approach to care.",
     bio: [
-      "Dr. Heena Patel brings many years of clinical experience, having practised dentistry in both urban and rural communities across British Columbia and Alberta.",
-      "Her journey through dentistry has given her the opportunity to care for patients of diverse backgrounds and all stages of life, shaping her gentle, compassionate and patient-centred approach to dental care.",
-      "She believes that dentistry is about more than creating healthy smiles. It is about building meaningful relationships, understanding each patient's individual needs and helping people feel comfortable and confident in their care.",
-      "Dr. Heena Patel has a strong appreciation for preventive and comprehensive dentistry, patient education and personalized treatment planning. She is committed to continuing professional development and thoughtfully embracing advancements in modern dentistry.",
-      "Beyond dentistry, Dr. Heena Patel is a proud mother of two daughters. Having now made this wonderful community her home, she looks forward to raising her family here, becoming an active part of the community and building lasting connections with the families she serves.",
-      "As both a mother and a dentist, she understands the importance of finding a dental practice where every member of the family feels welcomed, understood and cared for.",
-      "She is honoured to continue the legacy of Dr. Ian Lo and looks forward to serving the community she now calls home for many years to come.",
+      "Dr. Heena has cared for patients in urban and rural communities across British Columbia and Alberta. Working with people of different backgrounds and ages has shaped her gentle approach to family dentistry. She prioritizes prevention, comprehensive treatment planning and patient education, taking time to understand individual concerns and help patients make informed choices. Continuing education is central to her professional development. A mother of two daughters, she understands how important a welcoming dental home is for families. She looks forward to raising her children in this community, building lasting relationships and carrying forward Dr. Lo’s legacy.",
     ],
   },
   {
@@ -130,14 +124,8 @@ export const dentists: Dentist[] = [
     name: "Dr. Ian Lo",
     role: "Dentist",
     photo: site.photos.drLo,
-    summary:
-      "Dr. Ian Lo has dedicated many rewarding years to caring for the families of Beeton, and continues to practise alongside Dr. Heena Patel on a reduced schedule.",
     bio: [
-      "Dr. Ian Lo has dedicated many rewarding years to caring for the individuals and families of Beeton and the surrounding communities.",
-      "Throughout his career, his commitment to gentle dentistry, personalized attention and meaningful patient relationships has earned the trust of generations of local families.",
-      "As the practice enters its next chapter as Smile Hive Dental Beeton, Dr. Ian Lo continues to provide dental care on a reduced schedule, working alongside Dr. Heena Patel to support continuity of care for his patients.",
-      "His experience, dedication and longstanding connection to the community remain an important part of our practice.",
-      "We are grateful to have Dr. Ian Lo continue this journey with us and look forward to building upon the wonderful foundation he has established.",
+      "Dr. Lo has spent many years serving Beeton and neighbouring communities. His gentle approach and attention to each patient have helped build relationships across generations. He continues treating patients on a reduced schedule alongside Dr. Heena Patel, helping ensure continuity as the practice transitions to Smile Hive Dental Beeton. His experience and connection to local families remain integral to the practice. We are grateful for his continued involvement and the foundation he has built.",
     ],
   },
 ];
@@ -151,21 +139,6 @@ export const team = [
   { name: "Angela Long", role: "Sterilization Assistant" },
 ] as const;
 
-/* Short list shown on the homepage. */
-export const communities = [
-  "Beeton",
-  "Alliston",
-  "Tottenham",
-  "Bond Head",
-  "Cookstown",
-  "Schomberg",
-  "Loretto",
-  "Everett",
-  "Hockley",
-  "Bradford",
-  "Adjala-Tosorontio",
-] as const;
-
 export const nav = [
   { label: "Home", href: "/" },
   {
@@ -175,7 +148,7 @@ export const nav = [
       {
         label: "Our story",
         href: "/about/our-story",
-        description: "Formerly Dr. Ian Lo’s practice, now a new chapter.",
+        description: "Formerly Dr. Ian Lo & Associates.",
       },
       {
         label: "Our dentists",
@@ -185,7 +158,7 @@ export const nav = [
       {
         label: "Our team",
         href: "/about/our-team",
-        description: "The familiar faces you'll meet at your visit.",
+        description: "Our dedicated dental team.",
       },
     ],
   },
@@ -197,17 +170,17 @@ export const nav = [
       {
         label: "New patients",
         href: "/new-patients",
-        description: "What to bring and what to expect.",
+        description: "Welcome to our dental family.",
       },
       {
         label: "Insurance & payment",
         href: "/insurance",
-        description: "Estimates, coverage and payment questions.",
+        description: "Estimates, insurance questions and payment options.",
       },
       {
         label: "FAQ",
         href: "/faq",
-        description: "Your questions, thoughtful answers.",
+        description: "Frequently asked questions.",
       },
     ],
   },
@@ -219,5 +192,5 @@ export const bookHref = "/contact#request";
 
 export function fullAddress() {
   const a = site.address;
-  return `${a.street}, ${a.city}, ${a.region} ${a.postalCode}`;
+  return `${a.building}, ${a.street}, ${a.city}, ${a.region} ${a.postalCode}`;
 }

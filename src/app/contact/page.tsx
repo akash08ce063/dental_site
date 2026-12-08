@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { MapPin, Phone, Siren } from "lucide-react";
 
-import { fullAddress, site } from "@/lib/site";
+import { site } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { Hours } from "@/components/site/hours";
 import { directionsUrl, PageHero } from "@/components/site/sections";
@@ -10,7 +10,7 @@ import { RequestForm } from "@/components/site/request-form";
 export const metadata: Metadata = {
   title: { absolute: "Contact & Book a Dental Appointment | Smile Hive Dental Beeton" },
   description:
-    "Book a dental appointment with Dr. Heena Patel or Dr. Ian Lo at Smile Hive Dental Beeton, 9–50 Main Street East. Call 905-729-2222.",
+    "Book a dental appointment at Smile Hive Dental Beeton, Jackson Plaza, 9–50 Main Street East, Beeton. Call 905-729-2222.",
   alternates: { canonical: "/contact" },
 };
 
@@ -19,9 +19,8 @@ export default function Contact() {
   return (
     <>
       <PageHero
-        eyebrow="We look forward to meeting you"
-        title="Your next smile begins here."
-        lead="Whether you are booking a routine dental appointment, exploring treatment options or looking for a new dental home for your family, our team is here to help."
+        title="Contact & appointments"
+        lead="Visit us at Jackson Plaza in Beeton."
       />
 
       <section className="container-site grid gap-14 py-16 md:py-24 lg:grid-cols-[1fr_24rem]">
@@ -48,22 +47,19 @@ export default function Contact() {
           </div>
 
           <div className="rounded-xl bg-foam p-8">
-            <h2 className="text-2xl font-bold">Visit Our Practice</h2>
+            <h2 className="text-2xl font-bold">{site.name}</h2>
             <address className="mt-4 space-y-1 not-italic">
-              <p className="font-semibold">{site.name}</p>
+              <p>{a.building}</p>
               <p>{a.street}</p>
               <p>
                 {a.city}, {a.region} {a.postalCode}
               </p>
-              <p>{a.countryName}</p>
               <p className="pt-3">
-                Phone:{" "}
                 <a href={site.phoneHref} className="font-semibold underline decoration-honey decoration-2 underline-offset-4">
                   {site.phone}
                 </a>
               </p>
               <p>
-                Email:{" "}
                 <a href={`mailto:${site.email}`} className="underline decoration-honey decoration-2 underline-offset-4">
                   {site.email}
                 </a>
@@ -71,54 +67,33 @@ export default function Contact() {
             </address>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button asChild variant="accent">
-                <a href={directionsUrl()} target="_blank" rel="noreferrer">
-                  <MapPin aria-hidden /> Get directions
+                <a href={site.phoneHref}>
+                  <Phone aria-hidden /> Call to book
                 </a>
               </Button>
               <Button asChild variant="outline">
-                <a href={site.phoneHref}>
-                  <Phone aria-hidden /> Call
+                <a href={directionsUrl()} target="_blank" rel="noreferrer">
+                  <MapPin aria-hidden /> Directions
                 </a>
               </Button>
             </div>
-            <h3 className="mt-8 mb-3 text-lg font-semibold">Hours</h3>
+            <h3 className="mt-8 mb-3 text-lg font-semibold">Office hours</h3>
             <Hours />
           </div>
         </aside>
       </section>
 
-      <section className="bg-pollen">
-        <div className="container-site grid gap-10 py-16 md:py-20 lg:grid-cols-[1fr_1fr] lg:items-center">
-          <div>
-            <h2 className="text-[clamp(1.9rem,4vw,2.75rem)] font-bold">Conveniently Located in Beeton</h2>
-            <p className="mt-4 max-w-[62ch] text-lg text-hive/85">
-              Our practice welcomes patients from communities throughout New Tecumseth, South
-              Simcoe County and neighbouring areas, including Alliston, Tottenham, Cookstown, Bond
-              Head, Bradford, Schomberg, Loretto, Everett, Colgan, Hockley and surrounding rural
-              communities.
-            </p>
-          </div>
-          {site.mapEmbedUrl ? (
-            <iframe
-              src={site.mapEmbedUrl}
-              title={`Map showing ${site.name}`}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="min-h-72 w-full rounded-xl border-0"
-            />
-          ) : (
-            <div className="flex items-center gap-4 rounded-xl bg-white p-6">
-              <div className="hex grid w-16 shrink-0 place-items-center bg-honey" style={{ aspectRatio: "1 / 1.1547" }}>
-                <MapPin aria-hidden className="size-6" />
-              </div>
-              <div>
-                <p className="font-display text-lg font-semibold">{site.name}</p>
-                <p className="text-muted-foreground">{fullAddress()}</p>
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
+      {site.mapEmbedUrl && (
+        <section className="container-site pb-16 md:pb-24">
+          <iframe
+            src={site.mapEmbedUrl}
+            title={`Map showing ${site.name}`}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="min-h-80 w-full rounded-xl border-0"
+          />
+        </section>
+      )}
     </>
   );
 }

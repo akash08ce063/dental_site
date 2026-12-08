@@ -7,7 +7,7 @@ import { CtaBand, PageHero, Prose } from "@/components/site/sections";
 
 export const metadata: Metadata = {
   title: { absolute: "Our Dentists, Dr. Heena Patel & Dr. Ian Lo | Smile Hive Dental Beeton" },
-  description: `Meet Dr. Heena Patel and Dr. Ian Lo, the dentists at ${site.name}, formerly Dr. Ian Lo’s dental practice in Beeton.`,
+  description: `Meet Dr. Heena Patel and Dr. Ian Lo, the dentists at ${site.name}, formerly Dr. Ian Lo & Associates in Beeton.`,
   alternates: { canonical: "/about/our-dentists" },
 };
 
@@ -15,9 +15,7 @@ export default function OurDentists() {
   return (
     <>
       <PageHero
-        eyebrow="The people behind your smile"
-        title="A shared philosophy. A genuine passion for care."
-        lead="Get to know the dentists who are dedicated to your oral health, your comfort and the community we proudly call home."
+        title="Meet your dentists"
         back={{ href: "/about/our-story", label: "Our story" }}
       />
 
@@ -45,10 +43,7 @@ export default function OurDentists() {
         </section>
       ))}
 
-      <CtaBand
-        title="We look forward to welcoming you."
-        lead="Book with Dr. Heena Patel or Dr. Ian Lo. New and existing patients are always welcome."
-      />
+      <CtaBand />
     </>
   );
 }
