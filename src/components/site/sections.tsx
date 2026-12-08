@@ -146,9 +146,9 @@ export function ArrowLink({
   );
 }
 
-/* Primary "Book a visit ↗" button. */
+/* Primary "Book an Appointment ↗" button. */
 export function BookButton({
-  label = "Book a visit",
+  label = "Book an Appointment",
   variant = "default",
   size = "lg",
   className,
@@ -237,7 +237,8 @@ export function LocationBlock({
         <address className="mt-6 space-y-1 text-lg not-italic">
           <p className="font-display font-semibold">{site.name}</p>
           <p className="text-[0.95rem] text-muted-foreground">{site.formerly}</p>
-          <p className="pt-2">{a.street}</p>
+          <p className="pt-2">{a.building}</p>
+          <p>{a.street}</p>
           <p>
             {a.city}, {a.region} {a.postalCode}
           </p>

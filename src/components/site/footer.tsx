@@ -14,7 +14,7 @@ const explore = [
 ];
 
 const patientInfo = [
-  { label: "Book a Visit", href: bookHref },
+  { label: "Book an Appointment", href: bookHref },
   { label: "Insurance & Payment", href: "/insurance" },
   { label: "Frequently Asked Questions", href: "/faq" },
   { label: "Contact Us", href: "/contact" },
@@ -56,16 +56,7 @@ export function Footer() {
       <div className="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1fr_1.2fr]">
         <div>
           <Logo light />
-          <p className="mt-5 max-w-xs font-display text-lg font-semibold text-white">
-            {site.tagline}
-          </p>
-          <p className="mt-3 max-w-xs text-white/80">
-            A new chapter. The same trusted care. {site.formerly}.
-          </p>
-          <p className="mt-3 max-w-xs text-[0.95rem] text-white/70">
-            Compassionate, personalized family dentistry for Beeton, Alliston, Tottenham, New
-            Tecumseth and surrounding communities.
-          </p>
+          <p className="mt-5 max-w-xs text-white/80">{site.formerly}</p>
           {socials.length > 0 && (
             <ul className="mt-5 flex gap-5">
               {socials.map((s) => (
@@ -100,6 +91,7 @@ export function Footer() {
           <FooterHeading>Get in Touch</FooterHeading>
           <address className="space-y-1 text-[0.95rem] not-italic">
             <p className="font-semibold">{site.name}</p>
+            <p>{a.building}</p>
             <p>{a.street}</p>
             <p>
               {a.city}, {a.region} {a.postalCode}
@@ -117,7 +109,6 @@ export function Footer() {
               </a>
             </p>
           </address>
-          <p className="mt-5 font-display font-semibold text-honey">New Patients Always Welcome</p>
         </div>
       </div>
 
