@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { UserRound, UsersRound } from "lucide-react";
 
 import { site, team } from "@/lib/site";
@@ -38,18 +39,23 @@ export default function OurTeam() {
 
       <section className="bg-foam">
         <div className="container-site py-16 md:py-24">
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {team.map((m) => (
-              <li key={m.name} className="flex items-center gap-5 rounded-xl bg-white p-5">
-                <HexPhoto
-                  src={m.photo}
-                  alt={`Portrait of ${m.name}`}
-                  icon={UserRound}
-                  tone="honey"
-                  sizes="96px"
-                  className="w-20 shrink-0"
-                />
-                <div>
+              <li key={m.name} className="overflow-hidden rounded-xl bg-white">
+                <div className="relative grid aspect-square place-items-center bg-honey/30 text-hive">
+                  {m.photo ? (
+                    <Image
+                      src={m.photo}
+                      alt={`Portrait of ${m.name}`}
+                      fill
+                      sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
+                      className="object-cover object-[50%_25%]"
+                    />
+                  ) : (
+                    <UserRound aria-hidden strokeWidth={1.25} className="size-1/4 opacity-60" />
+                  )}
+                </div>
+                <div className="p-5">
                   <p className="font-display text-xl font-semibold">{m.name}</p>
                   <p className="text-muted-foreground">{m.role}</p>
                 </div>
