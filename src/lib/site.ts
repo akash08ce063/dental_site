@@ -82,8 +82,8 @@ export const site = {
     heroClinic: "",
     heroPatient: "",
     heroTeam: "",
-    drPatel: "",
-    drLo: "",
+    drPatel: "/images/dr-heena-patel.jpg",
+    drLo: "/images/dr-ian-lo.jpg",
     reception: "",
     team: "",
   },
@@ -131,12 +131,13 @@ export const dentists: Dentist[] = [
 ];
 
 export const team = [
-  { name: "Janna Jelen", role: "Administrator & Lead Dental Assistant" },
-  { name: "Heidi Reichle", role: "Dental Receptionist" },
-  { name: "Jodie Sikkema", role: "Dental Hygienist" },
-  { name: "Cara Branch", role: "Dental Hygienist" },
-  { name: "Muzhgan Rizaie", role: "Dental Assistant" },
-  { name: "Angela Long", role: "Sterilization Assistant" },
+  /* Leave photo empty to show the default honeycomb cell. */
+  { name: "Janna Jelen", role: "Administrator & Lead Dental Assistant", photo: "/images/team/janna-jelen.jpg" },
+  { name: "Heidi Reichle", role: "Dental Receptionist", photo: "" },
+  { name: "Jodie Sikkema", role: "Dental Hygienist", photo: "/images/team/jodie-sikkema.jpg" },
+  { name: "Cara Branch", role: "Dental Hygienist", photo: "/images/team/cara-branch.jpg" },
+  { name: "Muzhgan Rizaie", role: "Dental Assistant", photo: "/images/team/muzhgan-rizaie.jpg" },
+  { name: "Angela Long", role: "Sterilization Assistant", photo: "" },
 ] as const;
 
 export const nav = [
