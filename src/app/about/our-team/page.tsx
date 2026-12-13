@@ -12,6 +12,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about/our-team" },
 };
 
+/* People without a photo yet go last, keeping everyone else in order. */
+const withPhotosFirst = [...team].sort((a, b) => Number(!a.photo) - Number(!b.photo));
+
 export default function OurTeam() {
   return (
     <>
@@ -40,7 +43,7 @@ export default function OurTeam() {
       <section className="bg-foam">
         <div className="container-site py-16 md:py-24">
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {team.map((m) => (
+            {withPhotosFirst.map((m) => (
               <li key={m.name} className="overflow-hidden rounded-xl bg-white">
                 <div className="relative grid aspect-square place-items-center bg-honey/30 text-hive">
                   {m.photo ? (
