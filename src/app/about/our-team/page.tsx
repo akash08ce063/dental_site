@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { UsersRound } from "lucide-react";
+import { UserRound, UsersRound } from "lucide-react";
 
 import { site, team } from "@/lib/site";
 import { HexPhoto } from "@/components/site/hex";
@@ -41,16 +41,14 @@ export default function OurTeam() {
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {team.map((m) => (
               <li key={m.name} className="flex items-center gap-5 rounded-xl bg-white p-5">
-                <span
-                  aria-hidden
-                  className="hex grid w-14 shrink-0 place-items-center bg-honey font-display font-bold"
-                  style={{ aspectRatio: "1 / 1.1547" }}
-                >
-                  {m.name
-                    .split(" ")
-                    .map((n) => n[0])
-                    .join("")}
-                </span>
+                <HexPhoto
+                  src={m.photo}
+                  alt={`Portrait of ${m.name}`}
+                  icon={UserRound}
+                  tone="honey"
+                  sizes="96px"
+                  className="w-20 shrink-0"
+                />
                 <div>
                   <p className="font-display text-xl font-semibold">{m.name}</p>
                   <p className="text-muted-foreground">{m.role}</p>
