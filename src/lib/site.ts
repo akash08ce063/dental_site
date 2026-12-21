@@ -89,12 +89,11 @@ export const site = {
   },
 
   /*
-    Where the booking form sends to. Set NEXT_PUBLIC_FORM_ENDPOINT in
-    .env.local to a form service URL (Formspree, Basin, your own API
-    route...). When it's empty the form opens the visitor's email app
-    with the request filled in.
+    Where the booking form sends to: the clinic's Formspree form
+    "Appointment requests", which emails each request. Set
+    NEXT_PUBLIC_FORM_ENDPOINT to use a different endpoint.
   */
-  formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "",
+  formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT || "https://formspree.io/f/mljnpley",
 } as const;
 
 /* Shared wording about the change of ownership (home page, story, FAQ). */
