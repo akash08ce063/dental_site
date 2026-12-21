@@ -93,7 +93,7 @@ export const site = {
     "Appointment requests", which emails each request. Set
     NEXT_PUBLIC_FORM_ENDPOINT to use a different endpoint.
   */
-  formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT || "https://formspree.io/f/mjyraknv",
+  formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT || "https://formspree.io/f/mljnpley",
 } as const;
 
 /* Shared wording about the change of ownership (home page, story, FAQ). */
